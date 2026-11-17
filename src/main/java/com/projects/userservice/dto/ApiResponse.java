@@ -6,24 +6,26 @@ import lombok.Data;
 
 @Data
 public class ApiResponse<T> {
-	private Instant currentTime;
+	private Instant timestamp;
 	private T users;
+	private String error;
+	
 	
 	public ApiResponse() {
-		this.currentTime = Instant.now();
+		this.timestamp = Instant.now();
 	}
-	
+
 	public ApiResponse(T users) {
 		this();
 		this.users = users;
 	}
 	
-	public Instant getCurrentTime() {
-		return currentTime;
+	public Instant getTimestamp() {
+		return timestamp;
 	}
 
-	public void setCurrentTime(Instant currentTime) {
-		this.currentTime = currentTime;
+	public void setTimestamp(Instant timestamp) {
+		this.timestamp = timestamp;
 	}
 
 	public T getUsers() {
@@ -34,6 +36,12 @@ public class ApiResponse<T> {
 		this.users = users;
 	}
 	
-	
+	public String getError() {
+		return error;
+	}
+
+	public void setError(String error) {
+		this.error = error;
+	}
 	
 }

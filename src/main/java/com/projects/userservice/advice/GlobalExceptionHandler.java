@@ -1,4 +1,4 @@
-package com.projects.userservice.config;
+package com.projects.userservice.advice;
 
 import java.util.NoSuchElementException;
 

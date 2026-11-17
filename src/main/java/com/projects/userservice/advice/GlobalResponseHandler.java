@@ -1,13 +1,13 @@
-package com.projects.userservice.config;
+package com.projects.userservice.advice;
 
 import org.springframework.core.MethodParameter;
-import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 import com.projects.userservice.dto.ApiResponse;
 
 
-@ControllerAdvice
+@RestControllerAdvice
 public class GlobalResponseHandler implements ResponseBodyAdvice<Object> {
 
 	@Override
@@ -21,8 +21,11 @@ public class GlobalResponseHandler implements ResponseBodyAdvice<Object> {
 		if(body instanceof ApiResponse) {
 			return body; // If it's already an ApiResponse, return it as is
 		}
+		else if(body instanceof String) {
+			return body; // If it's a String, return it as is (to avoid issues with StringHttpMessageConverter)
+		}
 		else {
-			return new ApiResponse<>(body);
+			return new ApiResponse<>(body); // Wrap the response in ApiResponse
 		}
 	}
 

@@ -4,6 +4,9 @@ import java.time.Instant;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 public record UserRequestDto(
 		@NotBlank(message = "Name is mandatory")
@@ -13,6 +16,9 @@ public record UserRequestDto(
 		@Email(message = "Email should be valid")
 		String email,
 		
+		String password,
+		
 		String address,
+		
 		Instant createdAt) {
 }

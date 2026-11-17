@@ -1,12 +1,18 @@
 package com.projects.userservice.dto;
 
 import java.time.Instant;
+import java.util.Set;
+
+import com.projects.userservice.entity.enums.Role;
 
 public record UserResponseDto(
-		long userId,
+		Long userId,
 		String name,
 		String email,
+		/*
+		 * Set<Role> roles, Set<String> permissions,
+		 */
 		String address,
-		boolean isActive,
-		Instant createdAt) {
+		Instant createdAt
+		) {
 }
