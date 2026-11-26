@@ -6,13 +6,17 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
+import com.projects.userservice.dto.OrderRequestDto;
 import com.projects.userservice.dto.UserRequestDto;
 import com.projects.userservice.dto.UserResponseDto;
 import com.projects.userservice.entity.User;
@@ -43,7 +47,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 	
 	//Find User by ID
 	@Cacheable(cacheNames = CACHE_NAME, key = "#userId")
-    @PreAuthorize("@postSecurity.isOwnerOfPost(#postId)")
 	public UserResponseDto getUserById(Long userId){
 		if (!repository.existsById(userId)) {
 			log.error("User not found with id: {}", userId);

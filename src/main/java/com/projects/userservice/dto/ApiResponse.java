@@ -20,28 +20,4 @@ public class ApiResponse<T> {
 		this.users = users;
 	}
 	
-	public Instant getTimestamp() {
-		return timestamp;
-	}
-
-	public void setTimestamp(Instant timestamp) {
-		this.timestamp = timestamp;
-	}
-
-	public T getUsers() {
-		return users;
-	}
-
-	public void setUsers(T users) {
-		this.users = users;
-	}
-	
-	public String getError() {
-		return error;
-	}
-
-	public void setError(String error) {
-		this.error = error;
-	}
-	
 }

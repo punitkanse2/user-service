@@ -1,7 +1,14 @@
 package com.projects.userservice.dto;
 
 import java.time.Instant;
+import java.util.Set;
 
+import com.projects.userservice.entity.enums.Role;
+
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -20,5 +27,9 @@ public record UserRequestDto(
 		
 		String address,
 		
-		Instant createdAt) {
+		Instant createdAt,
+		
+		Set<Role> roles
+		
+		) {
 }

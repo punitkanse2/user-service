@@ -27,12 +27,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.*;
 
-@Getter
-@Setter
 @Entity
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString
 @Builder
 @Table(name = "users")
 public class User implements UserDetails {
@@ -63,65 +61,6 @@ public class User implements UserDetails {
 	@ElementCollection(fetch = FetchType.EAGER)
 	@Enumerated(EnumType.STRING)
 	private Set<Permission> permissions;
-	
-	// Getters and Setters
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
-	public Set<Role> getRoles() {
-		return roles;
-	}
-	public void setRoles(Set<Role> roles) {
-		this.roles = roles;
-	}
-	public Set<Permission> getPermissions() {
-		return permissions;
-	}
-	public void setPermissions(Set<Permission> permissions) {
-		this.permissions = permissions;
-	}
-	public Long getUserId() {
-		return userId;
-	}
-	public void setUserId(long userId) {
-		this.userId = userId;
-	}
-
-	public String getName() {
-		return name;
-	}
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public void setPassword(String password) {
-		this.password = password;
-	}
-	
-	public String getAddress() {
-		return address;
-	}
-	public void setAddress(String address) {
-		this.address = address;
-	}
-
-	public Boolean isActive() {
-		return isActive;
-	}
-	public void setActive(Boolean isActive) {
-		this.isActive = isActive;
-	}
-	
 	
 	// Implementing UserDetails interface methods
 	@Override

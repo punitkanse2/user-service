@@ -5,6 +5,9 @@ import java.util.Set;
 
 import com.projects.userservice.entity.enums.Role;
 
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.FetchType;
+
 public record UserResponseDto(
 		Long userId,
 		String name,
@@ -13,6 +16,7 @@ public record UserResponseDto(
 		 * Set<Role> roles, Set<String> permissions,
 		 */
 		String address,
-		Instant createdAt
+		Instant createdAt,
+		Set<Role> roles
 		) {
 }

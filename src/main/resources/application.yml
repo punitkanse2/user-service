@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: pass
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+       enabled: true
+       path: /h2-console
+
+server:
+    port: 8083
+    servlet:
+       context-path: /users
+
+jwt:
+    secretKey : ads9f6askj3h4k1hf86asdfiahkjh34a789s6df89ayshkjh3jkh786adsf78ay
+deploy:
+    env : development
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
